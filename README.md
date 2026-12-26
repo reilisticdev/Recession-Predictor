@@ -1,47 +1,37 @@
-# 📉 US Recession Predictor: Yield Curve Analysis
+# US yield curve and recessions
 
-![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
-![Data Source](https://img.shields.io/badge/Data-Federal_Reserve_(FRED)-red)
-![Focus](https://img.shields.io/badge/Focus-Macroeconomics-green)
+A short Python script that plots the gap between 10-year and 2-year US Treasury yields against past recessions. When the gap falls below zero, the yield curve is "inverted", which many people read as a warning of a recession.
 
-## 📖 Overview
-This project is an automated financial dashboard that monitors the **US Treasury Yield Curve** (specifically the spread between 10-Year and 2-Year notes). In Quantitative Finance, an "inverted yield curve" (where short-term rates exceed long-term rates) is historically the most reliable predictor of an upcoming economic recession.
+![Line chart of the yield gap from 2000 to 2026, with recessions shaded grey and inverted periods shaded red](yield_curve.png)
 
-This tool connects directly to the **Federal Reserve Economic Data (FRED)** API to fetch 25+ years of daily data, visualizes the spread, and correlates inversions with actual NBER-declared recession periods.
+## What the chart shows
 
-## 🚀 Key Features
-* **Live Data Pipeline:** Automates data extraction from the FRED API (Federal Reserve Bank of St. Louis).
-* **Macro-Economic Logic:** implementation of the standard "10Y-2Y Spread" recession indicator.
-* **Historical Backtesting:** Visualizes how yield curve inversions have successfully predicted every major recession since 2000 (Dotcom Bubble, 2008 Financial Crisis, COVID-19).
-* **Data Visualization:** Custom Matplotlib dashboard highlighting "Inversion Zones" (Danger signals).
+Data from 3 January 2000 to 24 December 2026, 6,748 trading days, of which 1,009 were below zero.
 
-## 🛠️ Tech Stack
-* **Language:** Python
-* **Libraries:** Pandas (Time-series manipulation), Matplotlib (Visualization), Pandas-Datareader (API connection).
-* **Data Source:** FRED API (Series: `T10Y2Y`, `USREC`).
+| Inverted | What came next |
+|:--|:--|
+| Most of February to December 2000 | Recession from April 2001 |
+| On and off, January 2006 to June 2007 | Recession from January 2008 |
+| Three days in August 2019 | Recession from March 2020, which began with COVID-19 |
+| July 2022 to August 2024 | No recession recorded up to November 2026 |
 
-## 📊 How to Run
-1.  **Clone the repository:**
-    ```bash
-    git clone [https://github.com/YOUR_USERNAME/recession-predictor.git](https://github.com/YOUR_USERNAME/recession-predictor.git)
-    ```
-2.  **Install dependencies:**
-    ```bash
-    pip install -r requirements.txt
-    ```
-3.  **Add your API Key:**
-    * Get a free API key from [FRED](https://fred.stlouisfed.org/docs/api/api_key.html).
-    * Open `recession_bot.py` and paste your key into the `API_KEY` variable.
-4.  **Run the bot:**
-    ```bash
-    python recession_bot.py
-    ```
+So the signal is not a reliable predictor on its own: its longest warning in this period has not been followed by a recession. Despite the name of this repository, the script doesn't predict anything. It draws the history.
 
-## 📈 Results
-The output dashboard visualizes the **Spread Percentage** over time.
-* **Blue Line:** The difference between 10Y and 2Y yields.
-* **Red Line (0%):** The "Inversion Threshold." When the blue line drops below this, a recession is signaled.
-* **Grey Bars:** Actual recession periods declared by the NBER.
+## Run it
 
----
-*Created by Reilyn Kevin Naidoo - IT & Data Science Student*
+You need Python 3 and an internet connection. No API key is needed.
+
+```bash
+git clone https://github.com/reilisticdev/Recession-Predictor.git
+cd Recession-Predictor
+pip install -r requirements.txt
+python recession_bot.py
+```
+
+It downloads the latest data, saves `yield_curve.png` and opens the chart.
+
+## Data
+
+From [FRED](https://fred.stlouisfed.org), run by the Federal Reserve Bank of St. Louis: [`T10Y2Y`](https://fred.stlouisfed.org/series/T10Y2Y) (daily yield gap) and [`USREC`](https://fred.stlouisfed.org/series/USREC) (monthly recession marker).
+
+This is a learning project, not financial advice.
